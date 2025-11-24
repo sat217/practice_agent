@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Oral Practice Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Level Selection Screen -->
+        <div id="levelScreen" class="screen active">
+            <div class="welcome-box">
+                <h1>🌍 Language Oral Practice Agent</h1>
+                <p>Practice speaking a foreign language with an AI tutor</p>
+                
+                <div class="level-selection">
+                    <h2>Select Your Level</h2>
+                    <div class="level-options">
+                        <button class="level-btn" data-level="beginner">
+                            <span class="level-icon">🌱</span>
+                            <span class="level-name">Beginner</span>
+                            <span class="level-desc">Just starting out</span>
+                        </button>
+                        <button class="level-btn" data-level="intermediate">
+                            <span class="level-icon">📚</span>
+                            <span class="level-name">Intermediate</span>
+                            <span class="level-desc">Some experience</span>
+                        </button>
+                        <button class="level-btn" data-level="advanced">
+                            <span class="level-icon">🎯</span>
+                            <span class="level-name">Advanced</span>
+                            <span class="level-desc">Near fluent</span>
+                        </button>
+                    </div>
+
+                    <div class="language-selection">
+                        <label for="language">Choose Language:</label>
+                        <select id="language">
+                            <option value="Spanish">Spanish</option>
+                            <option value="French">French</option>
+                            <option value="German">German</option>
+                            <option value="Chinese">Chinese</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Italian">Italian</option>
+                            <option value="Portuguese">Portuguese</option>
+                        </select>
+                    </div>
+
+                    <button id="startBtn" class="start-btn" disabled>Start Practice Session</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conversation Screen -->
+        <div id="conversationScreen" class="screen">
+            <div class="session-header">
+                <h2 id="sessionTitle">Language Practice</h2>
+                <button id="endSessionBtn" class="end-btn">End Session</button>
+            </div>
+
+            <div class="conversation-container">
+                <div id="chatBox" class="chat-box"></div>
+            </div>
+
+            <div class="input-controls">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="userInput" 
+                        placeholder="Type your response or click the microphone to speak..."
+                        class="text-input"
+                    >
+                    <button id="sendBtn" class="send-btn">Send</button>
+                </div>
+                <button id="micBtn" class="mic-btn" title="Click to start speaking">
+                    <span class="mic-icon">🎤</span>
+                </button>
+            </div>
+
+            <div id="recordingIndicator" class="recording-indicator hidden">
+                <span class="pulse"></span> Listening...
+            </div>
+        </div>
+
+        <!-- Assessment Screen -->
+        <div id="assessmentScreen" class="screen">
+            <div class="assessment-container">
+                <h1>📊 Your Speaking Assessment</h1>
+                
+                <div class="score-overview">
+                    <div class="overall-score">
+                        <h2 id="overallScore">85%</h2>
+                        <p>Overall Score</p>
+                    </div>
+                </div>
+
+                <div class="scores-grid">
+                    <div class="score-card">
+                        <h3>Grammar</h3>
+                        <div class="score-bar">
+                            <div id="grammarBar" class="score-fill"></div>
+                        </div>
+                        <p id="grammarScore">85/100</p>
+                    </div>
+                    <div class="score-card">
+                        <h3>Vocabulary</h3>
+                        <div class="score-bar">
+                            <div id="vocabularyBar" class="score-fill"></div>
+                        </div>
+                        <p id="vocabularyScore">85/100</p>
+                    </div>
+                    <div class="score-card">
+                        <h3>Pronunciation</h3>
+                        <div class="score-bar">
+                            <div id="pronunciationBar" class="score-fill"></div>
+                        </div>
+                        <p id="pronunciationScore">85/100</p>
+                    </div>
+                    <div class="score-card">
+                        <h3>Fluency</h3>
+                        <div class="score-bar">
+                            <div id="fluencyBar" class="score-fill"></div>
+                        </div>
+                        <p id="fluencyScore">85/100</p>
+                    </div>
+                    <div class="score-card">
+                        <h3>Engagement</h3>
+                        <div class="score-bar">
+                            <div id="engagementBar" class="score-fill"></div>
+                        </div>
+                        <p id="engagementScore">85/100</p>
+                    </div>
+                </div>
+
+                <div class="feedback-section">
+                    <div class="feedback-box strengths">
+                        <h3>✨ Strengths</h3>
+                        <ul id="strengthsList"></ul>
+                    </div>
+                    <div class="feedback-box improvements">
+                        <h3>🎯 Areas for Improvement</h3>
+                        <ul id="improvementsList"></ul>
+                    </div>
+                </div>
+
+                <div class="assessment-text">
+                    <h3>Overall Assessment</h3>
+                    <p id="overallAssessment"></p>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="retryBtn" class="retry-btn">Try Another Session</button>
+                    <button id="downloadBtn" class="download-btn">Download Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
